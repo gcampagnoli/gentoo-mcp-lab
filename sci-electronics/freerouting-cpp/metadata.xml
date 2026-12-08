@@ -12,7 +12,7 @@
 		<flag name="gui">Build the graphical front end with <pkg>dev-cpp/gtkmm</pkg> 4</flag>
 	</use>
 	<upstream>
-		<remote-id type="github">gcampagnoli/freerouting</remote-id>
-		<bugs-to>https://github.com/gcampagnoli/freerouting/issues</bugs-to>
+		<remote-id type="github">gcampagnoli/freerouting-cpp</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/freerouting-cpp/issues</bugs-to>
 	</upstream>
 </pkgmetadata>

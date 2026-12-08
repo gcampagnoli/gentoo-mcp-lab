@@ -6,9 +6,8 @@ EAPI=8
 inherit cmake git-r3 xdg
 
 DESCRIPTION="C++ port of the Freerouting PCB autorouter (Specctra DSN/SES)"
-HOMEPAGE="https://github.com/gcampagnoli/freerouting"
-EGIT_REPO_URI="https://github.com/gcampagnoli/freerouting.git"
-EGIT_BRANCH="cpp-port"
+HOMEPAGE="https://github.com/gcampagnoli/freerouting-cpp"
+EGIT_REPO_URI="https://github.com/gcampagnoli/freerouting-cpp.git"
 
 LICENSE="GPL-3"
 SLOT="0"
@@ -27,10 +26,7 @@ BDEPEND="
 	gui? ( virtual/pkgconfig )
 "
 
-# The CMake project lives in cpp/; the test fixtures in the repository root.
-CMAKE_USE_DIR="${S}/cpp"
-# The README in the repository root describes the Java version; CMake installs cpp/PORTING.md.
-DOCS=()
+DOCS=( README.md )
 
 src_prepare() {
 	cmake_src_prepare
@@ -41,7 +37,6 @@ src_configure() {
 		-DFREEROUTING_BUILD_CLI=ON
 		-DFREEROUTING_BUILD_GUI=$(usex gui)
 		-DFREEROUTING_BUILD_TESTS=$(usex test)
-		-DFREEROUTING_REPO_ROOT="${S}"
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
 	)
 	cmake_src_configure
