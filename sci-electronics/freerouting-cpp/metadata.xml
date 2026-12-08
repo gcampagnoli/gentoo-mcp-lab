@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		C++20 port of Freerouting, the autorouter for printed circuit boards that reads
+		Specctra designs (.dsn) and writes Specctra sessions (.ses), as exported and imported
+		by KiCad and other EDA tools. Installs the freerouting_cli command line router and,
+		with USE=gui, the gtkmm 4 front end.
+	</longdescription>
+	<use>
+		<flag name="gui">Build the graphical front end with <pkg>dev-cpp/gtkmm</pkg> 4</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">gcampagnoli/freerouting</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/freerouting/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
