@@ -10,6 +10,7 @@
 	</longdescription>
 	<use>
 		<flag name="gui">Build the graphical front end with <pkg>dev-cpp/gtkmm</pkg> 4</flag>
+		<flag name="mimalloc">Allocate memory with <pkg>dev-libs/mimalloc</pkg>: faster routing, the router creates huge numbers of small short-lived geometry objects</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">gcampagnoli/freerouting-cpp</remote-id>
