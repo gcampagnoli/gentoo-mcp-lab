@@ -6,8 +6,9 @@
 		C++20 port of the CadMust-Neo engine, the KiCad plugin that places the components of a
 		printed circuit board by simulated annealing: cost function, moves, annealer,
 		placement constraints, antenna window measurement, constraint report and silkscreen
-		placement. Installs the cadmust-cli command line tool, which reads and writes board
-		models in the cadmust-model/1 JSON format; seeded runs are bit-exact with the Python
+		placement. Installs the cadmust-cli command line tool and the cadmust-mcp Model Context
+		Protocol server, which exposes the engine to AI assistants; both read and write board
+		models in the cadmust-model/1 JSON format. Seeded runs are bit-exact with the Python
 		engine.
 	</longdescription>
 	<upstream>

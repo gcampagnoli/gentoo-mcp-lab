@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake flag-o-matic git-r3
 
-DESCRIPTION="C++20 port of the CadMust-Neo PCB component placement engine (simulated annealing)"
+DESCRIPTION="C++20 port of the CadMust-Neo PCB placement engine, with CLI and MCP server"
 HOMEPAGE="https://github.com/gcampagnoli/cadMust-neo-cpp"
 EGIT_REPO_URI="https://github.com/gcampagnoli/cadMust-neo-cpp.git"
 
