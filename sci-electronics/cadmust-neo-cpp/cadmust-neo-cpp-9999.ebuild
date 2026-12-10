@@ -16,7 +16,9 @@ RESTRICT="!test? ( test )"
 
 # No dependencies beyond a C++20 compiler: the JSON parser is internal.
 
-# Release appends "-O3 -DNDEBUG" after CXXFLAGS.
+# The cmake eclass clears the per-build-type flags, so the optimization level comes
+# from the system CXXFLAGS; Release only names the build type (the eclass drops the hardcoded
+# set(CMAKE_BUILD_TYPE Release) in CMakeLists.txt).
 CMAKE_BUILD_TYPE="Release"
 
 # README.md and PORTING.md are installed by CMake into CMAKE_INSTALL_DOCDIR.
