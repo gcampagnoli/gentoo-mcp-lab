@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		C++20 port of the CadMust-Neo engine, the KiCad plugin that places the components of a
+		printed circuit board by simulated annealing: cost function, moves, annealer,
+		placement constraints, antenna window measurement, constraint report and silkscreen
+		placement. Installs the cadmust-cli command line tool, which reads and writes board
+		models in the cadmust-model/1 JSON format; seeded runs are bit-exact with the Python
+		engine.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gcampagnoli/cadMust-neo-cpp</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/cadMust-neo-cpp/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
