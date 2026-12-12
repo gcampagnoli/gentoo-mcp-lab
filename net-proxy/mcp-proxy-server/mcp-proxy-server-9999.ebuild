@@ -79,6 +79,10 @@ pkg_postinst() {
 	fi
 
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
+		elog "The certificate only names this host (local names, localhost, local IPs). Add the"
+		elog "public name clients use, keeping the secret key and so the client keys:"
+		elog "  mcp-proxy-gen-tls -k -n mcp.example.com    (then restart mcp-proxy-server)"
+		elog
 		elog "Configuration: ${EPREFIX}${CONFDIR}/mcp-proxy-server.json"
 		elog "  listen host/port, public_key_file/secret_key_file, max_workers"
 		elog "Services (Claude \"mcpServers\" JSON) live in ${EPREFIX}${CONFDIR}/mcp-available.d:"
