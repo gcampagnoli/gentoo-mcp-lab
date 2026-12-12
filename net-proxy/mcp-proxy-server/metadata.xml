@@ -6,11 +6,15 @@
 		C++ proxy for the Model Context Protocol. mcp-proxy-server runs on a remote host,
 		launches or connects to several MCP servers (stdio processes or Streamable HTTP
 		endpoints), aggregates their tools, resources and prompts and serves them over a small
-		authenticated HTTP(S) API, reloading its configuration file and reconnecting failed
-		servers automatically. mcp-proxy-client runs locally as a stdio MCP server: it exposes
-		every remote tool and prompt prefixed with the name of its remote server, forwards the
-		calls, notifies the MCP host when the remote catalog changes and offers reload and
-		status tools.
+		authenticated HTTPS API, reconnecting failed servers automatically. Its configuration
+		lives in /etc/mcp-proxy-server: the main file (listen address and port, key pair,
+		maximum parallel requests), mcp-available.d with one Claude-format JSON file per
+		service and mcp-enabled.d with links to the enabled ones, managed by
+		mcp-proxy-services and applied without restarting. Each client gets its own key from
+		mcp-proxy-keygen, signed with the server's secret key. mcp-proxy-client runs locally
+		as a stdio MCP server: it exposes every remote tool and prompt prefixed with the name
+		of its remote server, forwards the calls, notifies the MCP host when the remote
+		catalog changes and offers reload and status tools.
 	</longdescription>
 	<upstream>
 		<remote-id type="github">gcampagnoli/mcp-proxy-server</remote-id>

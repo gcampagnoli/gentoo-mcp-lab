@@ -7,7 +7,7 @@ Gentoo ebuild repository (overlay).
 | Package | Description |
 |---|---|
 | `sci-electronics/freerouting-cpp` | C++ port of the Freerouting PCB autorouter (live ebuild; headless by default, optional USE `gui` for the gtkmm 4 front end) |
-| `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; USE `ssl` (default) for HTTPS |
+| `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; configuration in `/etc/mcp-proxy-server` (`mcp-available.d`/`mcp-enabled.d` managed by `mcp-proxy-services`, key pair created at installation, per-client keys from `mcp-proxy-keygen`) |
 | `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler) |
 
 ## Setup
@@ -38,6 +38,8 @@ emerge -av sci-electronics/cadmust-neo-cpp
 
 echo "net-proxy/mcp-proxy-server **" >> /etc/portage/package.accept_keywords/mcp-proxy-server
 emerge -av net-proxy/mcp-proxy-server
+mcp-proxy-services enable filesystem     # services in /etc/mcp-proxy-server/mcp-available.d
+mcp-proxy-keygen -d 365 my-laptop        # key for one client
 ```
 
 The default build is headless: it installs the `freerouting_cli` command line router and needs

@@ -13,25 +13,27 @@ EGIT_REPO_URI="https://github.com/gcampagnoli/mcp-proxy-server.git"
 
 LICENSE="AGPL-3+"
 SLOT="0"
-IUSE="+ssl test"
+IUSE="test"
 RESTRICT="!test? ( test )"
 
-# The installed (compiled) cpp-httplib provides HTTPS only when built with USE=ssl;
-# without it the build stops early instead of failing at link time.
+# HTTPS comes from the installed (compiled) cpp-httplib, so it must be built with OpenSSL.
+# The openssl command creates the key pair (mcp-proxy-gen-tls).
 DEPEND="
-	dev-cpp/cpp-httplib:=[ssl?]
+	dev-cpp/cpp-httplib:=[ssl]
 	dev-cpp/nlohmann_json
-	ssl? ( dev-libs/openssl:= )
+	dev-libs/openssl:=
 "
 RDEPEND="
-	dev-cpp/cpp-httplib:=[ssl?]
-	ssl? ( dev-libs/openssl:= )
+	dev-cpp/cpp-httplib:=[ssl]
+	dev-libs/openssl:=
 "
-# The end-to-end test runs the server, the client and mock MCP servers written in Python,
-# talking over 127.0.0.1.
+# The end-to-end test runs the server, the client, the shell scripts and mock MCP servers
+# written in Python, talking over 127.0.0.1.
 BDEPEND="test? ( ${PYTHON_DEPS} )"
 
-DOCS=( README.md examples/mcp-proxy-server.json )
+DOCS=( README.md )
+
+CONFDIR="/etc/mcp-proxy-server"
 
 pkg_setup() {
 	use test && python-any-r1_pkg_setup
@@ -41,20 +43,55 @@ src_configure() {
 	# MCP_PROXY_USE_SYSTEM_DEPS: no FetchContent downloads, the libraries come from DEPEND.
 	local mycmakeargs=(
 		-DMCP_PROXY_USE_SYSTEM_DEPS=ON
-		-DMCP_PROXY_WITH_TLS=$(usex ssl)
+		-DMCP_PROXY_WITH_TLS=ON
 		-DMCP_PROXY_STATIC=OFF
 		-DMCP_PROXY_BUILD_TESTS=$(usex test)
+		-DMCP_PROXY_CONFDIR="${EPREFIX}${CONFDIR}"
 	)
 	use test && mycmakeargs+=( -DPython3_EXECUTABLE="${PYTHON}" )
 	cmake_src_configure
 }
 
+src_install() {
+	cmake_src_install
+	# No service is enabled by default: mcp-proxy-services enable NAME
+	keepdir "${CONFDIR}"/mcp-enabled.d
+}
+
+# Creates the key pair (public_key_file server.crt, secret_key_file server.key) unless it exists.
+pkg_config() {
+	local dir="${EROOT}${CONFDIR}"
+	if [[ -e ${dir}/server.key ]]; then
+		einfo "${dir}/server.key already exists; to replace it (this revokes every client key) run"
+		einfo "  mcp-proxy-gen-tls -f -d ${dir}"
+		return 0
+	fi
+	ebegin "Creating the key pair of mcp-proxy-server in ${dir}"
+	"${EROOT}"/usr/sbin/mcp-proxy-gen-tls -d "${dir}" >/dev/null
+	eend $? || ewarn "mcp-proxy-gen-tls failed: run it by hand (mcp-proxy-gen-tls -d ${dir})"
+}
+
 pkg_postinst() {
-	elog "mcp-proxy-server (remote side) reads a JSON configuration, see"
-	elog "  ${EROOT}/usr/share/doc/${PF}/mcp-proxy-server.json*"
-	elog "The MCP servers it launches (npx, uvx, python, ...) must be installed separately."
-	elog "Set auth_token (and preferably TLS) when it listens on a non-loopback address."
-	elog
-	elog "mcp-proxy-client (local side) is a stdio MCP server for Claude Desktop, Claude Code"
-	elog "or any MCP host:  mcp-proxy-client --server http://host:8765 --token ..."
+	if [[ -z ${ROOT} ]]; then
+		pkg_config
+	elif [[ ! -e ${EROOT}${CONFDIR}/server.key ]]; then
+		ewarn "No key pair in ${EROOT}${CONFDIR}: run 'emerge --config ${CATEGORY}/${PN}' on the target system."
+	fi
+
+	if [[ -z ${REPLACING_VERSIONS} ]]; then
+		elog "Configuration: ${EPREFIX}${CONFDIR}/mcp-proxy-server.json"
+		elog "  listen host/port, public_key_file/secret_key_file, max_workers"
+		elog "Services (Claude \"mcpServers\" JSON) live in ${EPREFIX}${CONFDIR}/mcp-available.d:"
+		elog "  mcp-proxy-services list"
+		elog "  mcp-proxy-services enable filesystem"
+		elog "The MCP servers they launch (npx, uvx, python, ...) must be installed separately."
+		elog
+		elog "Create a key for each client (it is signed with server.key, run as root):"
+		elog "  mcp-proxy-keygen [-d DAYS] CLIENT"
+		elog "and give the client the key and ${EPREFIX}${CONFDIR}/server.crt:"
+		elog "  mcp-proxy-client --server https://HOST:8765 --ca-cert server.crt --token KEY"
+		elog
+		elog "server.key is readable by root only: start mcp-proxy-server as root, or give"
+		elog "the account that runs it read access to the key."
+	fi
 }
