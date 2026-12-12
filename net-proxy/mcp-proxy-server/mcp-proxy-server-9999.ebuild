@@ -34,6 +34,7 @@ BDEPEND="test? ( ${PYTHON_DEPS} )"
 DOCS=( README.md )
 
 CONFDIR="/etc/mcp-proxy-server"
+UPLOADDIR="/var/lib/mcp-proxy-server/uploads"
 
 pkg_setup() {
 	use test && python-any-r1_pkg_setup
@@ -47,6 +48,7 @@ src_configure() {
 		-DMCP_PROXY_STATIC=OFF
 		-DMCP_PROXY_BUILD_TESTS=$(usex test)
 		-DMCP_PROXY_CONFDIR="${EPREFIX}${CONFDIR}"
+		-DMCP_PROXY_UPLOAD_DIR="${EPREFIX}${UPLOADDIR}"
 	)
 	use test && mycmakeargs+=( -DPython3_EXECUTABLE="${PYTHON}" )
 	cmake_src_configure
@@ -56,6 +58,9 @@ src_install() {
 	cmake_src_install
 	# No service is enabled by default: mcp-proxy-services enable NAME
 	keepdir "${CONFDIR}"/mcp-enabled.d
+	# Files uploaded by the clients (proxy__upload), one subdirectory per client.
+	keepdir "${UPLOADDIR}"
+	fperms 0750 "${UPLOADDIR}"
 }
 
 # Creates the key pair (public_key_file server.crt, secret_key_file server.key) unless it exists.
@@ -78,6 +83,12 @@ pkg_postinst() {
 		ewarn "No key pair in ${EROOT}${CONFDIR}: run 'emerge --config ${CATEGORY}/${PN}' on the target system."
 	fi
 
+	if [[ -n ${REPLACING_VERSIONS} ]] && ! grep -q '"upload_dir"' "${EROOT}${CONFDIR}"/mcp-proxy-server.json 2>/dev/null; then
+		elog "Clients can now upload files (proxy__upload tool): merge the new"
+		elog "mcp-proxy-server.json with dispatch-conf/etc-update, or add"
+		elog "  \"upload_dir\": \"${EPREFIX}${UPLOADDIR}\""
+	fi
+
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
 		elog "The certificate only names this host (local names, localhost, local IPs). Add the"
 		elog "public name clients use, keeping the secret key and so the client keys:"
@@ -94,6 +105,8 @@ pkg_postinst() {
 		elog "  mcp-proxy-keygen [-d DAYS] CLIENT"
 		elog "and give the client the key and ${EPREFIX}${CONFDIR}/server.crt:"
 		elog "  mcp-proxy-client --server https://HOST:8765 --ca-cert server.crt --token KEY"
+		elog
+		elog "Uploaded files go to ${EPREFIX}${UPLOADDIR}/<client>/ (upload_dir, max_upload_mb)."
 		elog
 		elog "server.key is readable by root only: start mcp-proxy-server as root, or give"
 		elog "the account that runs it read access to the key."
