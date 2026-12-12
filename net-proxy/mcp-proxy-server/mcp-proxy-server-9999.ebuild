@@ -84,7 +84,7 @@ pkg_postinst() {
 	fi
 
 	if [[ -n ${REPLACING_VERSIONS} ]] && ! grep -q '"upload_dir"' "${EROOT}${CONFDIR}"/mcp-proxy-server.json 2>/dev/null; then
-		elog "Clients can now upload files (proxy__upload tool): merge the new"
+		elog "Clients can now upload and download files (proxy__upload, proxy__download): merge the new"
 		elog "mcp-proxy-server.json with dispatch-conf/etc-update, or add"
 		elog "  \"upload_dir\": \"${EPREFIX}${UPLOADDIR}\""
 	fi
@@ -106,7 +106,8 @@ pkg_postinst() {
 		elog "and give the client the key and ${EPREFIX}${CONFDIR}/server.crt:"
 		elog "  mcp-proxy-client --server https://HOST:8765 --ca-cert server.crt --token KEY"
 		elog
-		elog "Uploaded files go to ${EPREFIX}${UPLOADDIR}/<client>/ (upload_dir, max_upload_mb)."
+		elog "Uploaded files go to ${EPREFIX}${UPLOADDIR}/<client>/ (upload_dir, max_upload_mb);"
+		elog "proxy__download serves files of that same directory (max_download_mb)."
 		elog
 		elog "server.key is readable by root only: start mcp-proxy-server as root, or give"
 		elog "the account that runs it read access to the key."
