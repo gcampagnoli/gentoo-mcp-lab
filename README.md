@@ -7,6 +7,7 @@ Gentoo ebuild repository (overlay).
 | Package | Description |
 |---|---|
 | `sci-electronics/freerouting-cpp` | C++ port of the Freerouting PCB autorouter (live ebuild; headless by default, optional USE `gui` for the gtkmm 4 front end) |
+| `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; USE `ssl` (default) for HTTPS |
 | `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler) |
 
 ## Setup
@@ -34,6 +35,9 @@ emerge -av sci-electronics/freerouting-cpp
 
 echo "sci-electronics/cadmust-neo-cpp **" >> /etc/portage/package.accept_keywords/cadmust-neo-cpp
 emerge -av sci-electronics/cadmust-neo-cpp
+
+echo "net-proxy/mcp-proxy-server **" >> /etc/portage/package.accept_keywords/mcp-proxy-server
+emerge -av net-proxy/mcp-proxy-server
 ```
 
 The default build is headless: it installs the `freerouting_cli` command line router and needs

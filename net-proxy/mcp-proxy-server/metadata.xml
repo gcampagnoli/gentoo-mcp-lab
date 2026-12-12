@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		C++ proxy for the Model Context Protocol. mcp-proxy-server runs on a remote host,
+		launches or connects to several MCP servers (stdio processes or Streamable HTTP
+		endpoints), aggregates their tools, resources and prompts and serves them over a small
+		authenticated HTTP(S) API, reloading its configuration file and reconnecting failed
+		servers automatically. mcp-proxy-client runs locally as a stdio MCP server: it exposes
+		every remote tool and prompt prefixed with the name of its remote server, forwards the
+		calls, notifies the MCP host when the remote catalog changes and offers reload and
+		status tools.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gcampagnoli/mcp-proxy-server</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/mcp-proxy-server/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
