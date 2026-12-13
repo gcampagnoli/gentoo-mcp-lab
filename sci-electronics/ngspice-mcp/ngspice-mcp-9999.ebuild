@@ -40,6 +40,11 @@ src_configure() {
 		-DNGSPICE_MCP_USE_SYSTEM_DEPS=ON
 		-DNGSPICE_MCP_BUILD_TESTS=$(usex test)
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
+		# The ngspice service of net-proxy/mcp-proxy-server (mcp-available.d/ngspice.json),
+		# running ${EPREFIX}/usr/bin/ngspice-mcp on the files clients upload.
+		-DNGSPICE_MCP_PROXY_SERVICE=ON
+		-DNGSPICE_MCP_PROXY_CONFDIR="${EPREFIX}/etc/mcp-proxy-server"
+		-DNGSPICE_MCP_PROXY_UPLOAD_DIR="${EPREFIX}/var/lib/mcp-proxy-server/uploads"
 	)
 	use test && mycmakeargs+=( -DPython3_EXECUTABLE="${PYTHON}" )
 	cmake_src_configure
@@ -48,7 +53,8 @@ src_configure() {
 pkg_postinst() {
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
 		elog "ngspice-mcp is an MCP server on stdio: start it from an MCP client, or expose it"
-		elog "through net-proxy/mcp-proxy-server, which ships the 'ngspice' service:"
+		elog "through net-proxy/mcp-proxy-server: this package installs its 'ngspice' service"
+		elog "(${EPREFIX}/etc/mcp-proxy-server/mcp-available.d/ngspice.json), enable it with"
 		elog "  mcp-proxy-services enable ngspice"
 		elog "simulate_file only runs netlists under the --root directories (the service uses"
 		elog "the upload directory of mcp-proxy-server); see ngspice-mcp --help."
