@@ -18,7 +18,11 @@ RESTRICT="!test? ( test )"
 
 DEPEND="dev-cpp/nlohmann_json"
 # ngspice is run as a separate process (ngspice -b), the shared library is not needed.
-RDEPEND="sci-electronics/ngspice"
+# mcp-proxy-server exposes it to the clients: this package installs its ngspice service.
+RDEPEND="
+	net-proxy/mcp-proxy-server
+	sci-electronics/ngspice
+"
 # The tests drive the server from Python, first with a fake ngspice, then with the real one.
 BDEPEND="
 	test? (
@@ -52,8 +56,8 @@ src_configure() {
 
 pkg_postinst() {
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
-		elog "ngspice-mcp is an MCP server on stdio: start it from an MCP client, or expose it"
-		elog "through net-proxy/mcp-proxy-server: this package installs its 'ngspice' service"
+		elog "ngspice-mcp is an MCP server on stdio, exposed to the clients by"
+		elog "net-proxy/mcp-proxy-server: this package installs its 'ngspice' service"
 		elog "(${EPREFIX}/etc/mcp-proxy-server/mcp-available.d/ngspice.json), enable it with"
 		elog "  mcp-proxy-services enable ngspice"
 		elog "simulate_file only runs netlists under the --root directories (the service uses"
