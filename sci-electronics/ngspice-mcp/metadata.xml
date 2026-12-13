@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Model Context Protocol server (stdio) that runs SPICE simulations with
+		<pkg>sci-electronics/ngspice</pkg> in batch mode, with a timeout, and returns the
+		analysis vectors, .meas results, errors and warnings as JSON. Netlists are given as
+		text or as files on the server (for instance uploaded through
+		<pkg>net-proxy/mcp-proxy-server</pkg>); shell commands and paths outside the allowed
+		directories are refused.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gcampagnoli/ngspice-mcp</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/ngspice-mcp/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
