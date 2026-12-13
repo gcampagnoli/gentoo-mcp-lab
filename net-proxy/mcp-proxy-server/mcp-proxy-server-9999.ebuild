@@ -99,6 +99,7 @@ pkg_postinst() {
 		elog "Services (Claude \"mcpServers\" JSON) live in ${EPREFIX}${CONFDIR}/mcp-available.d:"
 		elog "  mcp-proxy-services list"
 		elog "  mcp-proxy-services enable filesystem"
+		elog "After updating an MCP server, restart the services: mcp-proxy-services reload [NAME]"
 		elog "The MCP servers they launch (npx, uvx, python, ...) must be installed separately."
 		elog
 		elog "Create a key for each client (it is signed with server.key, run as root):"
