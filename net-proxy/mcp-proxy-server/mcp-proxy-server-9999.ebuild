@@ -34,7 +34,8 @@ BDEPEND="test? ( ${PYTHON_DEPS} )"
 DOCS=( README.md )
 
 CONFDIR="/etc/mcp-proxy-server"
-UPLOADDIR="/var/lib/mcp-proxy-server/uploads"
+# Uploaded files, shared with the filesystem service (its allowed directory).
+UPLOADDIR="/srv/mcp/files"
 
 pkg_setup() {
 	use test && python-any-r1_pkg_setup
@@ -60,7 +61,6 @@ src_install() {
 	keepdir "${CONFDIR}"/mcp-enabled.d
 	# Files uploaded by the clients (proxy__upload), one subdirectory per client.
 	keepdir "${UPLOADDIR}"
-	fperms 0750 "${UPLOADDIR}"
 }
 
 # Creates the key pair (public_key_file server.crt, secret_key_file server.key) unless it exists.
@@ -87,6 +87,12 @@ pkg_postinst() {
 		elog "Clients can now upload and download files (proxy__upload, proxy__download): merge the new"
 		elog "mcp-proxy-server.json with dispatch-conf/etc-update, or add"
 		elog "  \"upload_dir\": \"${EPREFIX}${UPLOADDIR}\""
+	fi
+	if [[ -n ${REPLACING_VERSIONS} ]] && grep -q '/var/lib/mcp-proxy-server/uploads' "${EROOT}${CONFDIR}"/mcp-proxy-server.json 2>/dev/null; then
+		elog "The default upload_dir is now ${EPREFIX}${UPLOADDIR}, the directory of the filesystem"
+		elog "service. To switch, set it in ${EPREFIX}${CONFDIR}/mcp-proxy-server.json, move the files"
+		elog "  mv /var/lib/mcp-proxy-server/uploads/* ${EPREFIX}${UPLOADDIR}/"
+		elog "and restart mcp-proxy-server."
 	fi
 
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
