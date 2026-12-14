@@ -113,8 +113,8 @@ pkg_postinst() {
 		elog "and give the client the key and ${EPREFIX}${CONFDIR}/server.crt:"
 		elog "  mcp-proxy-client --server https://HOST:8765 --ca-cert server.crt --token KEY"
 		elog
-		elog "Uploaded files go to ${EPREFIX}${UPLOADDIR}/<client>/ (upload_dir, max_upload_mb);"
-		elog "proxy__download serves files of that same directory (max_download_mb)."
+		elog "Uploaded files go to the shared folder ${EPREFIX}${UPLOADDIR} (upload_dir), the same"
+		elog "for every client; proxy__download serves its files, worker nodes replicate them."
 		elog
 		elog "server.key is readable by root only: start mcp-proxy-server as root, or give"
 		elog "the account that runs it read access to the key."
@@ -129,5 +129,12 @@ pkg_postinst() {
 		elog "once their client name is in \"workers\": {\"allowed_clients\": [...]} of"
 		elog "${EPREFIX}${CONFDIR}/mcp-proxy-server.json. Each machine is benchmarked (CPU, RAM)"
 		elog "and calls go to the fastest free process. See README.md."
+	fi
+
+	if [[ -n ${REPLACING_VERSIONS} ]]; then
+		elog
+		elog "upload_dir is now one folder shared by every client (no <client>/ subfolder):"
+		elog "files uploaded before stay in their old subfolders. While the proxy has a file"
+		elog "open it holds <file>.lock; workers replicate the files their calls name."
 	fi
 }
