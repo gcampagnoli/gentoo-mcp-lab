@@ -119,4 +119,15 @@ pkg_postinst() {
 		elog "server.key is readable by root only: start mcp-proxy-server as root, or give"
 		elog "the account that runs it read access to the key."
 	fi
+
+	local conf="${EROOT}${CONFDIR}/mcp-proxy-server.json"
+	if [[ -z ${REPLACING_VERSIONS} ]] || { [[ -f ${conf} ]] && ! grep -q '"workers"' "${conf}"; }; then
+		elog
+		elog "Process pools and worker nodes: add \"pool\" to a service (instances, concurrency,"
+		elog "ram_mb, workers) to run several processes of it; other machines join with"
+		elog "  mcp-proxy-client --server https://HOST:8765 --ca-cert server.crt --token KEY --worker"
+		elog "once their client name is in \"workers\": {\"allowed_clients\": [...]} of"
+		elog "${EPREFIX}${CONFDIR}/mcp-proxy-server.json. Each machine is benchmarked (CPU, RAM)"
+		elog "and calls go to the fastest free process. See README.md."
+	fi
 }
