@@ -58,6 +58,8 @@ src_install() {
 		# Service "cadmust" (tools cadmust__*). It runs in the upload directory, so the
 		# files clients upload with proxy__upload can be passed by name as model_path,
 		# and relative output_path values land there for proxy__download.
+		# optimize_placement can run for minutes: calls time out after 10 minutes
+		# instead of the proxy's global 2 (request_timeout_ms of the service).
 		insinto "${MCP_PROXY_CONFDIR}"/mcp-available.d
 		newins - cadmust.json <<-EOF
 		{
@@ -65,6 +67,7 @@ src_install() {
 		    "cadmust": {
 		      "command": "${EPREFIX}/usr/bin/cadmust-mcp",
 		      "cwd": "${EPREFIX}${MCP_PROXY_UPLOADDIR}",
+		      "request_timeout_ms": 600000,
 		      "pool": {
 		        "instances": 2,
 		        "concurrency": 1,
@@ -84,7 +87,7 @@ pkg_postinst() {
 		elog "  mcp-proxy-services enable cadmust"
 		elog "It runs in ${EPREFIX}${MCP_PROXY_UPLOADDIR}: models uploaded with proxy__upload can be"
 		elog "given by name as model_path, and relative output_path files can be fetched with"
-		elog "proxy__download. Long optimize_placement runs may need a larger"
-		elog "request_timeout_ms in ${EPREFIX}${MCP_PROXY_CONFDIR}/mcp-proxy-server.json."
+		elog "proxy__download. Its calls time out after 10 minutes (request_timeout_ms of the"
+		elog "service); clients started with --timeout-ms use their own value instead."
 	fi
 }
