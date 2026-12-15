@@ -67,6 +67,11 @@ src_prepare() {
 	grep -q 'FetchContent_Populate' CMakeLists.txt && die "FetchContent_Populate left in CMakeLists.txt"
 	grep -q "${MTK_DEPS_DIR}/kahypar-shared-resources" CMakeLists.txt \
 		|| die "external_tools include directories not found in CMakeLists.txt"
+	# coarsening_commons.h uses the definitions without including them.
+	local header="${S}/mt-kahypar/partition/coarsening/coarsening_commons.h"
+	sed -i \
+		'/#include "mt-kahypar\/partition\/context.h"/i #include "mt-kahypar/definitions.h"' \
+		"${header}" || die "Impossibile correggere coarsening_commons.h"
 
 	cmake_src_prepare
 }
