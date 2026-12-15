@@ -106,6 +106,8 @@ pkg_postinst() {
 		elog "  mcp-proxy-services list"
 		elog "  mcp-proxy-services enable filesystem"
 		elog "After updating an MCP server, restart the services: mcp-proxy-services reload [NAME]"
+		elog "Calls time out after request_timeout_ms (2 minutes); a service file can set its own"
+		elog "\"request_timeout_ms\" for tools that run longer."
 		elog "The MCP servers they launch (npx, uvx, python, ...) must be installed separately."
 		elog
 		elog "Create a key for each client (it is signed with server.key, run as root):"
@@ -136,5 +138,9 @@ pkg_postinst() {
 		elog "upload_dir is now one folder shared by every client (no <client>/ subfolder):"
 		elog "files uploaded before stay in their old subfolders. While the proxy has a file"
 		elog "open it holds <file>.lock; workers replicate the files their calls name."
+		elog
+		elog "A service file can set \"request_timeout_ms\" (1000..86400000) to replace the global"
+		elog "timeout for its calls. mcp-proxy-client now waits for that timeout instead of sending"
+		elog "its own 120 s, unless it is started with --timeout-ms: update the clients too."
 	fi
 }
