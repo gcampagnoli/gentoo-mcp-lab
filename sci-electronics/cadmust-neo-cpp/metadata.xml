@@ -11,6 +11,9 @@
 		models in the cadmust-model/1 JSON format. Seeded runs are bit-exact with the Python
 		engine.
 	</longdescription>
+	<use>
+		<flag name="mtkahypar">Partition the board's netlist hypergraph with <pkg>sci-libs/mt-kahypar</pkg>: soft zone guidance for the annealer and the partition_placement MCP tool</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">gcampagnoli/cadMust-neo-cpp</remote-id>
 		<bugs-to>https://github.com/gcampagnoli/cadMust-neo-cpp/issues</bugs-to>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Mt-KaHyPar (Multi-Threaded Karlsruhe Hypergraph Partitioner) partitions hypergraphs
+		and graphs into k blocks, minimizing the cut or the connectivity (km1) metric, with
+		shared-memory parallelism on Intel TBB. Installs the shared library with its C
+		interface (mtkahypar.h), a pkg-config file and a CMake package
+		(find_package(MtKaHyPar), target MtKaHyPar::mtkahypar).
+	</longdescription>
+	<use>
+		<flag name="hwloc">Use <pkg>sys-apps/hwloc</pkg> to detect the NUMA and CPU topology</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">kahypar/mt-kahypar</remote-id>
+		<bugs-to>https://github.com/kahypar/mt-kahypar/issues</bugs-to>
+		<doc>https://kahypar.org</doc>
+	</upstream>
+</pkgmetadata>

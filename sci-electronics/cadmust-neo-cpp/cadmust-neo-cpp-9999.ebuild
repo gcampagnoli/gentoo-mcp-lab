@@ -11,10 +11,13 @@ EGIT_REPO_URI="https://github.com/gcampagnoli/cadMust-neo-cpp.git"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="test"
+IUSE="mtkahypar test"
 RESTRICT="!test? ( test )"
 
-# No dependencies beyond a C++20 compiler: the JSON parser is internal.
+# Without USE=mtkahypar there are no dependencies beyond a C++20 compiler
+# (the JSON parser is internal).
+DEPEND="mtkahypar? ( sci-libs/mt-kahypar:= )"
+RDEPEND="${DEPEND}"
 
 # The cmake eclass clears the per-build-type flags, so the optimization level comes
 # from the system CXXFLAGS; Release only names the build type (the eclass drops the hardcoded
@@ -33,6 +36,7 @@ src_configure() {
 
 	local mycmakeargs=(
 		-DCADMUST_BUILD_TESTS=$(usex test)
+		-DCADMUST_WITH_MTKAHYPAR=$(usex mtkahypar)
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
 	)
 	cmake_src_configure
