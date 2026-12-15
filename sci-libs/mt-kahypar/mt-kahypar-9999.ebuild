@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake git-r3
+inherit cmake flag-o-matic git-r3
 
 DESCRIPTION="Multi-threaded hypergraph and graph partitioner (shared library, C interface)"
 HOMEPAGE="https://github.com/kahypar/mt-kahypar"
@@ -72,7 +72,10 @@ src_prepare() {
 }
 
 src_configure() {
+	append-cxxflags -DNDEBUG
+
 	local mycmakeargs=(
+		-DKAHYPAR_ENABLE_THP=ON
 		-DBUILD_SHARED_LIBS=ON
 		-DKAHYPAR_DOWNLOAD_TBB=OFF
 		-DKAHYPAR_DISABLE_HWLOC=$(usex !hwloc)

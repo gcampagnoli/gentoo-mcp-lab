@@ -37,7 +37,6 @@ CMAKE_BUILD_TYPE="Release"
 DOCS=()
 
 src_configure() {
-	append-cxxflags -DNDEBUG
 	# Seeded runs are bit-exact with the Python engine only with strict IEEE double
 	# arithmetic; the project already adds -ffp-contract=off, drop the flags that would
 	# override it.
@@ -45,7 +44,6 @@ src_configure() {
 	filter-flags -ffast-math -funsafe-math-optimizations -ffp-contract=fast
 
 	local mycmakeargs=(
-		-DKAHYPAR_ENABLE_THP=ON
 		-DCADMUST_BUILD_TESTS=$(usex test)
 		-DCADMUST_WITH_MTKAHYPAR=$(usex mtkahypar)
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
