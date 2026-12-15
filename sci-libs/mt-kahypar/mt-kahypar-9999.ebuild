@@ -72,6 +72,8 @@ src_prepare() {
 	sed -i \
 		'/#include "mt-kahypar\/partition\/context.h"/i #include "mt-kahypar/definitions.h"' \
 		"${header}" || die "Impossibile correggere coarsening_commons.h"
+	grep -q '#include "mt-kahypar/definitions.h"' "${header}" \
+		|| die "definitions.h include not added to coarsening_commons.h"
 
 	cmake_src_prepare
 }
