@@ -12,6 +12,7 @@
 		engine.
 	</longdescription>
 	<use>
+		<flag name="mcp-proxy">Install the cadmust service of <pkg>net-proxy/mcp-proxy-server</pkg> (mcp-available.d/cadmust.json), which exposes cadmust-mcp to the proxy's clients</flag>
 		<flag name="mtkahypar">Partition the board's netlist hypergraph with <pkg>sci-libs/mt-kahypar</pkg>: soft zone guidance for the annealer and the partition_placement MCP tool</flag>
 	</use>
 	<upstream>

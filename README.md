@@ -9,7 +9,7 @@ Gentoo ebuild repository (overlay).
 | `sci-electronics/freerouting-cpp` | C++ port of the Freerouting PCB autorouter (live ebuild; headless by default, optional USE `gui` for the gtkmm 4 front end) |
 | `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; configuration in `/etc/mcp-proxy-server` (`mcp-available.d`/`mcp-enabled.d` managed by `mcp-proxy-services`, key pair created at installation, per-client keys from `mcp-proxy-keygen`) |
 | `sci-electronics/ngspice-mcp` | MCP server running SPICE simulations with `sci-electronics/ngspice` (live ebuild): tools `simulate` (netlist text), `simulate_file` (netlist on the server, e.g. uploaded with `proxy__upload`) and `ngspice_info`; installs the `ngspice` service of `mcp-proxy-server` (`/etc/mcp-proxy-server/mcp-available.d/ngspice.json`) |
-| `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning) |
+| `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory) |
 | `sci-libs/mt-kahypar` | Mt-KaHyPar multi-threaded hypergraph partitioner, shared library with C interface and CMake package (live ebuild; needs `dev-cpp/tbb`, optional USE `hwloc`) |
 
 ## Setup
@@ -37,6 +37,7 @@ emerge -av sci-electronics/freerouting-cpp
 
 echo "sci-electronics/cadmust-neo-cpp **" >> /etc/portage/package.accept_keywords/cadmust-neo-cpp
 emerge -av sci-electronics/cadmust-neo-cpp
+mcp-proxy-services enable cadmust        # tools cadmust__optimize_placement, ...
 
 # optional: partitioning with Mt-KaHyPar (partition_placement MCP tool)
 echo "sci-libs/mt-kahypar **" >> /etc/portage/package.accept_keywords/mt-kahypar

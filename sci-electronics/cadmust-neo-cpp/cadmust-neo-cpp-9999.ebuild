@@ -11,13 +11,22 @@ EGIT_REPO_URI="https://github.com/gcampagnoli/cadMust-neo-cpp.git"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="mtkahypar test"
+IUSE="+mcp-proxy mtkahypar test"
 RESTRICT="!test? ( test )"
 
-# Without USE=mtkahypar there are no dependencies beyond a C++20 compiler
+# Without USE=mtkahypar there are no build dependencies beyond a C++20 compiler
 # (the JSON parser is internal).
 DEPEND="mtkahypar? ( sci-libs/mt-kahypar:= )"
-RDEPEND="${DEPEND}"
+# USE=mcp-proxy installs the cadmust service of mcp-proxy-server, which exposes
+# cadmust-mcp to its clients.
+RDEPEND="
+	${DEPEND}
+	mcp-proxy? ( net-proxy/mcp-proxy-server )
+"
+
+# Configuration and upload directories of net-proxy/mcp-proxy-server.
+MCP_PROXY_CONFDIR="/etc/mcp-proxy-server"
+MCP_PROXY_UPLOADDIR="/srv/mcp/files"
 
 # The cmake eclass clears the per-build-type flags, so the optimization level comes
 # from the system CXXFLAGS; Release only names the build type (the eclass drops the hardcoded
@@ -40,4 +49,42 @@ src_configure() {
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
 	)
 	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	if use mcp-proxy; then
+		# Service "cadmust" (tools cadmust__*). It runs in the upload directory, so the
+		# files clients upload with proxy__upload can be passed by name as model_path,
+		# and relative output_path values land there for proxy__download.
+		insinto "${MCP_PROXY_CONFDIR}"/mcp-available.d
+		newins - cadmust.json <<-EOF
+		{
+		  "mcpServers": {
+		    "cadmust": {
+		      "command": "${EPREFIX}/usr/bin/cadmust-mcp",
+		      "cwd": "${EPREFIX}${MCP_PROXY_UPLOADDIR}",
+		      "pool": {
+		        "instances": 2,
+		        "concurrency": 1,
+		        "ram_mb": 256
+		      }
+		    }
+		  }
+		}
+		EOF
+	fi
+}
+
+pkg_postinst() {
+	if use mcp-proxy && [[ -z ${REPLACING_VERSIONS} ]]; then
+		elog "cadmust-mcp is exposed to the clients of net-proxy/mcp-proxy-server by the"
+		elog "'cadmust' service (${EPREFIX}${MCP_PROXY_CONFDIR}/mcp-available.d/cadmust.json):"
+		elog "  mcp-proxy-services enable cadmust"
+		elog "It runs in ${EPREFIX}${MCP_PROXY_UPLOADDIR}: models uploaded with proxy__upload can be"
+		elog "given by name as model_path, and relative output_path files can be fetched with"
+		elog "proxy__download. Long optimize_placement runs may need a larger"
+		elog "request_timeout_ms in ${EPREFIX}${MCP_PROXY_CONFDIR}/mcp-proxy-server.json."
+	fi
 }
