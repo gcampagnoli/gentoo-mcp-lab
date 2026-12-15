@@ -7,9 +7,9 @@ Gentoo ebuild repository (overlay).
 | Package | Description |
 |---|---|
 | `sci-electronics/freerouting-cpp` | C++ port of the Freerouting PCB autorouter (live ebuild; headless by default, optional USE `gui` for the gtkmm 4 front end) |
-| `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; configuration in `/etc/mcp-proxy-server` (`mcp-available.d`/`mcp-enabled.d` managed by `mcp-proxy-services`, key pair created at installation, per-client keys from `mcp-proxy-keygen`) |
+| `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; configuration in `/etc/mcp-proxy-server` (`mcp-available.d`/`mcp-enabled.d` managed by `mcp-proxy-services`, key pair created at installation, per-client keys from `mcp-proxy-keygen`; per-service call timeout `request_timeout_ms`, process pools and worker nodes, shared upload folder `/srv/mcp/files`) |
 | `sci-electronics/ngspice-mcp` | MCP server running SPICE simulations with `sci-electronics/ngspice` (live ebuild): tools `simulate` (netlist text), `simulate_file` (netlist on the server, e.g. uploaded with `proxy__upload`) and `ngspice_info`; installs the `ngspice` service of `mcp-proxy-server` (`/etc/mcp-proxy-server/mcp-available.d/ngspice.json`) |
-| `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory) |
+| `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory with a 10 minute call timeout) |
 | `sci-libs/mt-kahypar` | Mt-KaHyPar multi-threaded hypergraph partitioner, shared library with C interface and CMake package (live ebuild; needs `dev-cpp/tbb`, optional USE `hwloc`) |
 
 ## Setup
@@ -53,6 +53,31 @@ echo "sci-electronics/ngspice-mcp **" >> /etc/portage/package.accept_keywords/ng
 emerge -av sci-electronics/ngspice-mcp
 mcp-proxy-services enable ngspice        # tools ngspice__simulate, ngspice__simulate_file
 ```
+
+### mcp-proxy-server services
+
+Each service is a file in `/etc/mcp-proxy-server/mcp-available.d` (Claude `mcpServers` JSON),
+enabled with `mcp-proxy-services enable NAME`. Calls time out after the global
+`request_timeout_ms` of `/etc/mcp-proxy-server/mcp-proxy-server.json` (2 minutes); a service
+whose tools run longer sets its own:
+
+```json
+{
+  "mcpServers": {
+    "cadmust": {
+      "command": "/usr/bin/cadmust-mcp",
+      "cwd": "/srv/mcp/files",
+      "request_timeout_ms": 600000,
+      "pool": { "instances": 2, "concurrency": 1, "ram_mb": 256 }
+    }
+  }
+}
+```
+
+`mcp-proxy-client` reads the timeout of each service from the server and waits for it, unless
+it is started with `--timeout-ms`; clients built before this feature still stop after 120 s,
+so update them too. The running server applies a changed service file within a few seconds,
+restarting that service.
 
 The default build is headless: it installs the `freerouting_cli` command line router and needs
 only Boost (headers) and a C++20 compiler, so it works on servers without X or Wayland.
