@@ -34,9 +34,29 @@ src_configure() {
 	export CC=mpicc CXX=mpicxx
 	local mycmakeargs=(
 		"-DTrilinos_ROOT=${ESYSROOT}/usr/$(get_libdir)/xyce-trilinos/16.1.0"
+		"-DCMAKE_INSTALL_LIBDIR=$(get_libdir)"
+		"-DCMAKE_INSTALL_DOCDIR=share/doc/${PF}"
 		-DXyce_USE_SUPERBUILD=OFF
 		-DXyce_PLUGIN_SUPPORT=OFF
 		-DBUILD_TESTING=OFF
 	)
 	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	# Fallback if Xyce's CMakeLists ignores CMAKE_INSTALL_LIBDIR
+	if [[ -e "${ED}/usr/lib/libxyce.so" && "$(get_libdir)" != "lib" ]]; then
+		dodir "/usr/$(get_libdir)"
+		mv "${ED}/usr/lib/libxyce.so"* "${ED}/usr/$(get_libdir)/" || die
+		rmdir "${ED}/usr/lib" 2>/dev/null || true
+	fi
+
+	# Fallback if Xyce's CMakeLists installs directly to /usr/doc
+	if [[ -d "${ED}/usr/doc" ]]; then
+		dodir "/usr/share/doc/${PF}"
+		mv "${ED}/usr/doc/"* "${ED}/usr/share/doc/${PF}/" || die
+		rm -rf "${ED}/usr/doc"
+	fi
 }
