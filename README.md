@@ -9,6 +9,7 @@ Gentoo ebuild repository (overlay).
 | `sci-electronics/freerouting-cpp` | C++ port of the Freerouting PCB autorouter (live ebuild; headless by default, optional USE `gui` for the gtkmm 4 front end) |
 | `net-proxy/mcp-proxy-server` | C++ Model Context Protocol proxy (live ebuild): `mcp-proxy-server` aggregates remote MCP servers behind an HTTP(S) API, `mcp-proxy-client` exposes them locally over stdio with per-server name prefixes and live reload; configuration in `/etc/mcp-proxy-server` (`mcp-available.d`/`mcp-enabled.d` managed by `mcp-proxy-services`, key pair created at installation, per-client keys from `mcp-proxy-keygen`; per-service call timeout `request_timeout_ms`, process pools and worker nodes, shared upload folder `/srv/mcp/files`) |
 | `sci-electronics/ngspice-mcp` | MCP server running SPICE simulations with `sci-electronics/ngspice` (live ebuild): tools `simulate` (netlist text), `simulate_file` (netlist on the server, e.g. uploaded with `proxy__upload`) and `ngspice_info`; installs the `ngspice` service of `mcp-proxy-server` (`/etc/mcp-proxy-server/mcp-available.d/ngspice.json`) |
+| `sci-electronics/xyce-mcp` | MCP server running SPICE simulations with `sci-electronics/xyce` (live ebuild): tools `simulate` (netlist text), `simulate_file` (netlist already on the server) and `xyce_info`; installs the `xyce` service of `mcp-proxy-server` (`/etc/mcp-proxy-server/mcp-available.d/xyce.json`) |
 | `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory with a 10 minute call timeout) |
 | `sci-libs/mt-kahypar` | Mt-KaHyPar multi-threaded hypergraph partitioner, shared library with C interface and CMake package (live ebuild; needs `dev-cpp/tbb`, optional USE `hwloc`) |
 
@@ -52,6 +53,12 @@ mcp-proxy-keygen -d 365 my-laptop        # key for one client
 echo "sci-electronics/ngspice-mcp **" >> /etc/portage/package.accept_keywords/ngspice-mcp
 emerge -av sci-electronics/ngspice-mcp
 mcp-proxy-services enable ngspice        # tools ngspice__simulate, ngspice__simulate_file
+
+echo "sci-electronics/xyce-mcp **" >> /etc/portage/package.accept_keywords/xyce-mcp
+echo "sci-electronics/xyce ~amd64" >> /etc/portage/package.accept_keywords/xyce-mcp
+echo "sci-libs/xyce-trilinos ~amd64" >> /etc/portage/package.accept_keywords/xyce-mcp
+emerge -av sci-electronics/xyce-mcp
+mcp-proxy-services enable xyce           # tools xyce__simulate, xyce__simulate_file
 ```
 
 ### mcp-proxy-server services
