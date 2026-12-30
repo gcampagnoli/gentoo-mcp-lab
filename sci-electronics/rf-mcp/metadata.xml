@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		MCP server (stdio) with the rf_* tools: two-port microstrip simulations with <pkg>sci-electronics/openems</pkg>, a persistent job queue and Touchstone results.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gcampagnoli/rf-mcp</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/rf-mcp/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

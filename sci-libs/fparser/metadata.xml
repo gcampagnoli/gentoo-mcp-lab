@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Function parser for C++, fork maintained for openEMS.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">thliebig/fparser</remote-id>
+		<bugs-to>https://github.com/thliebig/fparser/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
