@@ -12,8 +12,7 @@ Gentoo ebuild repository (overlay).
 | `sci-electronics/xyce-mcp` | MCP server running SPICE simulations with `sci-electronics/xyce` (live ebuild): tools `simulate` (netlist text), `simulate_file` (netlist already on the server) and `xyce_info`, serial or in parallel with `mpirun` (`processes`); installs the `xyce` service of `mcp-proxy-server` (`/etc/mcp-proxy-server/mcp-available.d/xyce.json`) |
 | `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory with a 10 minute call timeout) |
 | `sci-libs/mt-kahypar` | Mt-KaHyPar multi-threaded hypergraph partitioner, shared library with C interface and CMake package (live ebuild; needs `dev-cpp/tbb`, optional USE `hwloc`) |
-| `sci-electronics/rf-mcp` | MCP server simulating two-port microstrip lines with openEMS (live ebuild): `rf_*` tools with a job queue and Touchstone results; installs the `rf` service of `mcp-proxy-server` |
-| `sci-electronics/openems`, `sci-libs/csxcad`, `sci-libs/fparser`, `dev-python/openems`, `dev-python/csxcad` | openEMS FDTD solver (CPU engine), its libraries and Python bindings (live ebuilds; `sci-libs/hdf5` works without USE `mpi`) |
+| `sci-electronics/rf-mcp` | MCP server simulating two-port microstrip lines with openEMS (live ebuild; self-contained in `/opt/rf-mcp`: builds openEMS there and installs the Python packages with pip in a private venv, needs network during `src_unpack`): `rf_*` tools with a job queue and Touchstone results; installs the `rf` service of `mcp-proxy-server` |
 
 ## Setup
 
@@ -62,10 +61,7 @@ echo "sci-libs/xyce-trilinos ~amd64" >> /etc/portage/package.accept_keywords/xyc
 emerge -av sci-electronics/xyce-mcp
 mcp-proxy-services enable xyce           # tools xyce__simulate, xyce__simulate_file
 
-for p in sci-electronics/rf-mcp sci-electronics/openems sci-libs/csxcad sci-libs/fparser \\
-         dev-python/openems dev-python/csxcad; do
-  echo "$p **" >> /etc/portage/package.accept_keywords/rf-mcp
-done
+echo "sci-electronics/rf-mcp **" >> /etc/portage/package.accept_keywords/rf-mcp
 emerge -av sci-electronics/rf-mcp
 mcp-proxy-services enable rf             # tools rf__rf_simula, rf__rf_risultati, ...
 ```

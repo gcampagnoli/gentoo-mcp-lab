@@ -3,7 +3,7 @@
 <pkgmetadata>
 	<!-- maintainer-needed -->
 	<longdescription lang="en">
-		MCP server (stdio) with the rf_* tools: two-port microstrip simulations with <pkg>sci-electronics/openems</pkg>, a persistent job queue and Touchstone results.
+		MCP server (stdio), self-contained in /opt/rf-mcp with its own venv, with the rf_* tools: two-port microstrip simulations with <pkg>sci-electronics/openems</pkg>, a persistent job queue and Touchstone results.
 	</longdescription>
 	<upstream>
 		<remote-id type="github">gcampagnoli/rf-mcp</remote-id>
