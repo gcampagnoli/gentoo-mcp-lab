@@ -17,11 +17,12 @@ IUSE="test"
 RESTRICT="!test? ( test )"
 
 DEPEND="dev-cpp/nlohmann_json"
-# Xyce is run as a separate process, its library is not needed.
+# Xyce is run as a separate process, its library is not needed; mpirun for parallel runs.
 # mcp-proxy-server exposes it to the clients: this package installs its xyce service.
 RDEPEND="
 	net-proxy/mcp-proxy-server
 	sci-electronics/xyce
+	sys-cluster/openmpi
 "
 # The tests drive the server from Python with the real Xyce.
 BDEPEND="

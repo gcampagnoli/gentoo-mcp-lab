@@ -4,7 +4,7 @@
 	<!-- maintainer-needed -->
 	<longdescription lang="en">
 		Model Context Protocol server (stdio) that runs SPICE simulations with
-		<pkg>sci-electronics/xyce</pkg>, with a timeout, and returns the analysis vectors,
+		<pkg>sci-electronics/xyce</pkg>, also in parallel under <pkg>sys-cluster/openmpi</pkg>, with a timeout, and returns the analysis vectors,
 		.measure results, errors and warnings as JSON. Netlists are given as text or as files
 		on the server (for instance uploaded through <pkg>net-proxy/mcp-proxy-server</pkg>);
 		paths outside the allowed directories are refused.
