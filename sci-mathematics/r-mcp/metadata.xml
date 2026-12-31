@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Model Context Protocol server (stdio) that runs R code with <pkg>dev-lang/R</pkg>,
+		in persistent sessions or one-off processes, and returns the console output, errors
+		and plots. Meant to be exposed to the clients by <pkg>net-proxy/mcp-proxy-server</pkg>.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gcampagnoli/R-mcp</remote-id>
+		<bugs-to>https://github.com/gcampagnoli/R-mcp/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
