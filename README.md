@@ -13,7 +13,7 @@ Gentoo ebuild repository (overlay).
 | `sci-electronics/cadmust-neo-cpp` | C++20 port of the CadMust-Neo PCB component placement engine (release `0.1.0`, `~amd64`, and live ebuild; installs `cadmust-cli` and the `cadmust-mcp` MCP server, no dependencies beyond a C++20 compiler; optional USE `mtkahypar` for hypergraph partitioning; USE `mcp-proxy` (default) installs the `cadmust` service of `mcp-proxy-server`, running in the upload directory with a 10 minute call timeout) |
 | `sci-libs/mt-kahypar` | Mt-KaHyPar multi-threaded hypergraph partitioner, shared library with C interface and CMake package (live ebuild; needs `dev-cpp/tbb`, optional USE `hwloc`) |
 | `sci-electronics/rf-mcp` | MCP server simulating two-port microstrip lines with openEMS (live ebuild; self-contained in `/opt/rf-mcp`: builds openEMS there and installs the Python packages with pip in a private venv, needs network during `src_unpack`): `rf_*` tools with a job queue and Touchstone results; installs the `rf` service of `mcp-proxy-server` |
-| `sci-mathematics/r-mcp` | MCP server running R code with `dev-lang/R` (live ebuild): tools `eval` (persistent sessions, plots as images), `reset` and `info`, as user `nobody`; installs the `r` service of `mcp-proxy-server` |
+| `sci-mathematics/r-mcp` | MCP server running R code with `dev-lang/R` (live ebuild): tools `eval` (persistent sessions, plots as images), `reset` and `info`, as user `nobody`, optionally unable to run programs (USE `noexec`); installs the `r` service of `mcp-proxy-server` |
 
 ## Setup
 

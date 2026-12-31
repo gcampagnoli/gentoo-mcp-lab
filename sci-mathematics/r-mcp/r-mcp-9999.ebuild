@@ -13,7 +13,7 @@ EGIT_REPO_URI="https://github.com/gcampagnoli/R-mcp.git"
 
 LICENSE="AGPL-3+"
 SLOT="0"
-IUSE="test"
+IUSE="noexec test"
 RESTRICT="!test? ( test )"
 
 DEPEND="dev-cpp/nlohmann_json"
@@ -42,6 +42,7 @@ pkg_setup() {
 src_configure() {
 	local mycmakeargs=(
 		-DR_MCP_BUILD_TESTS=$(usex test)
+		-DR_MCP_NOEXEC=$(usex noexec)
 		-DCMAKE_INSTALL_DOCDIR="${EPREFIX}/usr/share/doc/${PF}"
 		-DR_MCP_PROXY_CONFDIR="${EPREFIX}/etc/mcp-proxy-server"
 	)
@@ -56,4 +57,7 @@ pkg_postinst() {
 	fi
 	elog "r__eval runs arbitrary code on this machine for every client of the proxy, as"
 	elog "the user 'nobody' (--user in ${EPREFIX}/etc/mcp-proxy-server/mcp-available.d/r.json)."
+	if ! use noexec; then
+		elog "That code can also run programs; USE=noexec forbids it."
+	fi
 }
