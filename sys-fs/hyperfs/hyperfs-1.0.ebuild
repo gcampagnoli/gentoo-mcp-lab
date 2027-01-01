@@ -3,14 +3,11 @@
 
 EAPI=8
 
-inherit cmake git-r3 linux-mod-r1
+inherit cmake linux-mod-r1
 
 DESCRIPTION="Experimental Linux file system: kernel module, tools and optimization daemon"
 HOMEPAGE="https://github.com/gcampagnoli/hyperfs"
-# The repository is private: the user running the fetch needs SSH access to it,
-# or can point EGIT_OVERRIDE_REPO_GIT_GITHUB_COM_GCAMPAGNOLI_HYPERFS at a local clone.
-EGIT_REPO_URI="git@github.com:gcampagnoli/hyperfs.git"
-EGIT_COMMIT="v${PV}"
+SRC_URI="https://github.com/gcampagnoli/hyperfs/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-2+"
 SLOT="0"
