@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Experimental file system with its own on-disk format: an out-of-tree kernel module
+		(copy-on-write B-tree, checksums, snapshots, quotas, reflink) with the tools to create and
+		check volumes, and hyperfsd, a user space daemon that compresses and deduplicates inactive
+		files. Research prototype, not for real data.
+	</longdescription>
+	<use>
+		<flag name="mtkahypar">Group files in hyperfsd with <pkg>sci-libs/mt-kahypar</pkg> instead of the built-in partitioner</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">gcampagnoli/hyperfs</remote-id>
+	</upstream>
+</pkgmetadata>
