@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		MuJoCo physics engine built from source: the C library, its headers and the
+		decoder and extension plugins. The viewer, the samples, the Python bindings and
+		the upstream test suite are not built.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">google-deepmind/mujoco</remote-id>
+		<bugs-to>https://github.com/google-deepmind/mujoco/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
