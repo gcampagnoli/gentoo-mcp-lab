@@ -32,7 +32,7 @@ SRC_URI="
 "
 
 # MuJoCo; lodepng, tinyobjloader, miniz, MarchingCubeCpp; qhull; libccd.
-LICENSE="Apache-2.0 ZLIB MIT public-domain Qhull BSD"
+LICENSE="Apache-2.0 BSD MIT ZLIB public-domain"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="cpu_flags_x86_avx test"
